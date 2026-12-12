@@ -71,19 +71,31 @@ After training and evaluation, record your results here:
 
 ```text
 Base Model
-Accuracy: XX%
+Accuracy: 0%
 
 Fine-Tuned Model
-Accuracy: XX%
+Accuracy: 0%
 ```
 
-Answer briefly:
-
 1. Did fine-tuning improve the results?
+
+   No. Both models got 0 of 6 test issues correct. After one epoch the adapter still generated the same unrelated words, "stairs" or "factors", instead of a class label.
+
 2. Which examples were difficult?
+
+   All six were missed: performance, authentication, database, networking, deployment, and configuration. The model never produced any of those label words.
+
 3. What effect did the training data have?
+
+   The training file has one example for each class, six rows in total. Loss stayed near 10.8 for the whole epoch, so the data was too small for the adapter to connect an issue description with its label.
+
 4. What would you change in the dataset?
+
+   Add many more examples per class, vary the wording, and keep the classes balanced. Hold some rows out for validation so a change in accuracy is not just noise from six test items.
+
 5. What are the limitations of this experiment?
+
+   `tiny-gpt2` has very little capacity, and predicting a label by generating text is a weak classifier. One epoch on six examples cannot teach six categories. A 0% or 100% score on six rows would also be a noisy estimate, and this setup does not show how the model would behave on real incidents.
 
 The goal is to understand the ModelOps workflow, not to achieve a particular accuracy target.
 
